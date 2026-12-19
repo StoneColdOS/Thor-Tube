@@ -1,27 +1,12 @@
-# Dependabot proposes updates as pull requests, so fixes (like NewPipeExtractor catching up
-# with YouTube) arrive ready to approve. Kept quiet on purpose: small, safe updates only,
-# bundled into one pull request per month; big version jumps are left for a deliberate upgrade.
+# Only watches NewPipeExtractor: when YouTube breaks playback, an extractor bump PR is
+# usually the fix. Everything else (androidx, Kotlin, Gradle, actions) was turned off
+# because each update PR ran a full build and filled up the Actions storage quota.
 version: 2
 updates:
-  - package-ecosystem: "gradle"
+  - package-ecosystem: gradle
     directory: "/"
     schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 2
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-    groups:
-      everything:
-        patterns: ["*"]
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "monthly"
+      interval: weekly
     open-pull-requests-limit: 1
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-    groups:
-      actions:
-        patterns: ["*"]
+    allow:
+      - dependency-name: "com.github.TeamNewPipe:NewPipeExtractor"
